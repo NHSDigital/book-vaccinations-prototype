@@ -47,11 +47,16 @@ Book vaccinations prototype
             <fieldset class="nhsuk-fieldset" aria-describedby="example-hint" role="group">
               <legend class="nhsuk-fieldset__legend nhsuk-label--l">
                 <h1 class="nhsuk-fieldset__heading">
-                  What would you like to do with this appointment?
+                  You cannot change this Td/IPV appointment
                 </h1>
               </legend>
 
-          <dl class="nhsuk-summary-list">  
+              <p>The next appointments are after the last day {{ data['first-name'] | default('Leighton') }} {{ data['last-name'] | default('Williams') }} can get this vaccine.</p>
+
+
+              <p>The appointment is still booked.</p>
+
+          <!--<dl class="nhsuk-summary-list">  
             <div class="nhsuk-summary-list__row">
               <dt class="nhsuk-summary-list__key">
                {{ data['first-name'] | default('Leighton') }} {{ data['last-name'] | default('Williams') }}
@@ -63,12 +68,22 @@ Book vaccinations prototype
             </div>
 
 
-          </dl>     
+          </dl>-->   
 
     
     
               <h2 class="nhsuk-heading-m">Appointment</h2>
           <dl class="nhsuk-summary-list">  
+            <div class="nhsuk-summary-list__row">
+              <dt class="nhsuk-summary-list__key">
+                Name
+              </dt>
+              <dd class="nhsuk-summary-list__value">
+                {{ data['first-name'] | default('Leighton') }} {{ data['last-name'] | default('Williams') }}
+              </dd>
+          
+          
+            </div>
             <div class="nhsuk-summary-list__row">
               <dt class="nhsuk-summary-list__key">
                 Site location
@@ -85,7 +100,7 @@ Book vaccinations prototype
                   Date
                 </dt>
                 <dd class="nhsuk-summary-list__value">
-                  {{ date({weekday: 'long', day: 'numeric', month: 'long'}, {'day': +2}) }}
+                  {{ date({weekday: 'long', day: 'numeric', month: 'long'}, {'day': +2}) }} at {{data['time'] | default(':30am') }}
                 </dd>
             
 
@@ -97,12 +112,12 @@ Book vaccinations prototype
           
           <div class="nhsuk-radios" data-module="nhsuk-radios">
       
-                <div class="nhsuk-radios__item">
+                <!--<div class="nhsuk-radios__item">
                   <input class="nhsuk-radios__input" id="nhs-no-radio" name="radioGroup" type="radio" value="change">
                   <label class="nhsuk-label nhsuk-radios__label" for="nhs-no-radio-change">
                     View other available appointments
                   </label>
-                </div>
+                </div>-->
           
                 <div class="nhsuk-radios__item">
                   <input class="nhsuk-radios__input" id="nhs-no-radio" name="radioGroup" type="radio" value="cancel">
@@ -114,7 +129,7 @@ Book vaccinations prototype
                 <div class="nhsuk-radios__item">
                     <input class="nhsuk-radios__input" id="nhs-no-radio" name="radioGroup" type="radio" value="home">
                     <label class="nhsuk-label nhsuk-radios__label" for="nhs-no-radio-home">
-                      Go back to start
+                      Keep the appointment
                     </label>
                   </div>
   
