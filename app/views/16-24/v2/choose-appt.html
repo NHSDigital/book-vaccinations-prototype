@@ -64,11 +64,11 @@ Book vaccinations prototype
       </span>
     </h3>
     <p>
-      The MMR vaccine is not suitable if:
+      The MMR vaccine is not suitable if <span data-person-word="subject"></span>:
     </p> 
       <ul>
-        <li>you're pregnant</li>
-        <li>you have a weakened immune system due to a health condition or because you're taking certain medications that suppress your immune system</li>
+        <li>are pregnant</li>
+        <li>have a weakened immune system due to a health condition or are taking certain medications that suppress the immune system</li>
       </ul>
     </p>
   </div>
@@ -83,5 +83,33 @@ Book vaccinations prototype
 
     </div>
   </div>
+
+<script>
+  const person = JSON.parse(sessionStorage.getItem('person') || '{}');
+  const pronounForms = {
+    he:   { subject: 'he',   object: 'him',  possessive: 'his' },
+    she:  { subject: 'she',  object: 'her',  possessive: 'her' },
+    they: { subject: 'they', object: 'them', possessive: 'their' },
+    you:  { subject: 'you',  object: 'you',  possessive: 'your' }
+  };
+  const selectedPronouns =
+    pronounForms[person.pronoun] || pronounForms.you;
+  const isSecondPerson = person.pronoun === 'you';
+  const personWords = {
+    name: isSecondPerson ? 'your' : person.fullName || '',
+    nameEnding: isSecondPerson ? '' : "'s",
+    subject: selectedPronouns.subject,
+    object: selectedPronouns.object,
+    possessive: selectedPronouns.possessive,
+    myPossessive: isSecondPerson ? 'my' : 'their',
+    // Additional dynamic variables
+    firstPersonSubject: isSecondPerson ? 'I' : 'they',
+    firstPersonPossessive: isSecondPerson ? 'my' : 'their'
+  };
+  document.querySelectorAll('[data-person-word]').forEach(function (element) {
+    const word = element.dataset.personWord;
+    element.textContent = personWords[word] || '';
+  });
+</script>
 
 {% endblock %}
