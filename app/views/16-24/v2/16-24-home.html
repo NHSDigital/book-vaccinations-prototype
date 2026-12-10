@@ -3,7 +3,7 @@
 <!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
 
 <!-- Extends the layout from /views/layout.html -->
-{% extends 'layout-1624.html' %}
+{% extends 'layout-nhs-uk.html' %}
 <!-- 
   In /views/layout.html you can:
     - change the header and footer 
@@ -35,60 +35,79 @@ Book vaccinations prototype
 
 
 
-      <h1>Catch up on 16-24 missed vaccinations</h1>
+      <h1>Missed vaccination services for 16-24 year olds</h1>
 
-      <p class="nhsuk-body-l">Book or manage a missed vaccination appointment at a pharmacy.</p>
+      <p class="nhsuk-body-l">You can book an appointment to get vaccines you may have missed when you were younger. Book a separate appointment for each vaccine you need.</p>
       
-      <h2>MMR</h2>
+      <div class="nhsuk-inset-text">
+  <span class="nhsuk-u-visually-hidden">Information: </span>
+  <p>If you're not sure which vaccines you've missed, check your NHS invitation. 
+    If you have not received an NHS invitation, contact your GP surgery to check your vaccination record. 
+    You can still book an appointment for missed vaccines without an invite.</p>
+</div>
 
-      <p>Protection against measles, mumps and rubella</p>
+      <h2>HPV vaccine</h2>
+      <p>The HPV vaccine helps protect against human papillomavirus (HPV). 
+      Some types of HPV can cause genital warts and cancer.</p>
 
+      <p>It's usually offered at school in year 8 (age 12 or 13).</p>
+
+      <a class="nhsuk-action-link" href="#">
+        <svg class="nhsuk-icon nhsuk-icon--arrow-right-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" focusable="false" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0-10 9h11.7l-4-4a1 1 0 0 1 1.5-1.4l5.6 5.7a1 1 0 0 1 0 1.4l-5.6 5.7a1 1 0 0 1-1.5 0 1 1 0 0 1 0-1.4l4-4H2A10 10 0 1 0 12 2z" />
+        </svg>
+        <span class="nhsuk-action-link__text">
+        Book, change or cancel an HPV appointment
+        </span>
+      </a>
+
+      <h2>MenACWY vaccine</h2>
+      
+      <p>The MenACWY vaccine helps protect against meningitis. 
+        Meningitis can cause sepsis and septicaemia (blood poisoning), which can cause limb amputations, hearing loss and brain damage.</p>
+
+      <p>It's usually offered at school in year 9 (age 13 or 14).</p>
+
+      <a class="nhsuk-action-link" href="#">
+        <svg class="nhsuk-icon nhsuk-icon--arrow-right-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" focusable="false" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0-10 9h11.7l-4-4a1 1 0 0 1 1.5-1.4l5.6 5.7a1 1 0 0 1 0 1.4l-5.6 5.7a1 1 0 0 1-1.5 0 1 1 0 0 1 0-1.4l4-4H2A10 10 0 1 0 12 2z" />
+        </svg>
+        <span class="nhsuk-action-link__text">
+        Book, change or cancel a MenACWY appointment
+        </span>
+      </a>
+
+      <h2>MMR vaccine</h2>
+
+      <p>The MMR vaccine helps protect against measles, mumps and rubella. 
+        These infections spread easily and can sometimes cause meningitis, blindness and hearing loss.</p>
+
+        <p>It's usually offered in 2 doses, at 1 year old and at 3 years and 4 months old.</p>
       
       <a class="nhsuk-action-link" href="#">
         <svg class="nhsuk-icon nhsuk-icon--arrow-right-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" focusable="false" aria-hidden="true">
           <path d="M12 2a10 10 0 0 0-10 9h11.7l-4-4a1 1 0 0 1 1.5-1.4l5.6 5.7a1 1 0 0 1 0 1.4l-5.6 5.7a1 1 0 0 1-1.5 0 1 1 0 0 1 0-1.4l4-4H2A10 10 0 1 0 12 2z" />
         </svg>
         <span class="nhsuk-action-link__text">
-        Book an appointment
+        Book, change or cancel an MMR appointment
         </span>
       </a>
 
-      <h2>MenACWY</h2>
-      
-      <p>Protection against 4 types of bacteria linked to meningitis.</p>
+      <h2>Td/IPV vaccine (3-in-1 teenage booster)</h2>
 
-      <a class="nhsuk-action-link" href="#">
-        <svg class="nhsuk-icon nhsuk-icon--arrow-right-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" focusable="false" aria-hidden="true">
-          <path d="M12 2a10 10 0 0 0-10 9h11.7l-4-4a1 1 0 0 1 1.5-1.4l5.6 5.7a1 1 0 0 1 0 1.4l-5.6 5.7a1 1 0 0 1-1.5 0 1 1 0 0 1 0-1.4l4-4H2A10 10 0 1 0 12 2z" />
-        </svg>
-        <span class="nhsuk-action-link__text">
-        Book an appointment
-        </span>
-      </a>
+      <p>The Td/IPV vaccine tops up your protection against tetanus, diphtheria and polio. These illnesses can be serious and life-threatening.</p>
 
-      <h2>Td/IPV</h2>
-      <p>Also know as the 3-in-1 teenage booster, protects against tetanus, diphtheria and polio.</p>
+      <p>It's usually offered at school in year 9 (age 13 or 14).</p>
 
       <a class="nhsuk-action-link" href="index">
         <svg class="nhsuk-icon nhsuk-icon--arrow-right-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" focusable="false" aria-hidden="true">
           <path d="M12 2a10 10 0 0 0-10 9h11.7l-4-4a1 1 0 0 1 1.5-1.4l5.6 5.7a1 1 0 0 1 0 1.4l-5.6 5.7a1 1 0 0 1-1.5 0 1 1 0 0 1 0-1.4l4-4H2A10 10 0 1 0 12 2z" />
         </svg>
         <span class="nhsuk-action-link__text">
-        Book an appointment
+        Book, change or cancel a Td/IPV appointment
         </span>
       </a>
 
-      <h2>HPV</h2>
-    <p>The human papillomavirus (HPV) protects against HPV-related cancers and genital warts.</p>
-
-      <a class="nhsuk-action-link" href="#">
-        <svg class="nhsuk-icon nhsuk-icon--arrow-right-circle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" focusable="false" aria-hidden="true">
-          <path d="M12 2a10 10 0 0 0-10 9h11.7l-4-4a1 1 0 0 1 1.5-1.4l5.6 5.7a1 1 0 0 1 0 1.4l-5.6 5.7a1 1 0 0 1-1.5 0 1 1 0 0 1 0-1.4l4-4H2A10 10 0 1 0 12 2z" />
-        </svg>
-        <span class="nhsuk-action-link__text">
-        Book an appointment
-        </span>
-      </a>
 
     <!-- End of content -->
 
