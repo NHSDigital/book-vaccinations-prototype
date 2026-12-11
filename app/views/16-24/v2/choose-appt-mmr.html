@@ -1,0 +1,115 @@
+<!-- Use this page as the index for your project -->
+
+<!-- ADDING CUSTOM CSS - Add your custom CSS or Sass in /app/assets/sass/main.scss -->
+
+<!-- Extends the layout from /views/layout.html -->
+{% extends 'layout-1624.html' %}
+<!-- 
+  In /views/layout.html you can:
+    - change the header and footer 
+    - add custom CSS and JavaScript
+-->
+
+<!-- Set the page title -->
+{% block pageTitle %}
+Book vaccinations prototype
+{% endblock %}
+
+<!-- For adding a breadcrumb -->
+<!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/breadcrumbs -->
+{% block beforeContent %}
+{{ backLink({
+  href: "javascript:history.back()",
+  text: "Back"
+}) }}
+{% endblock %}
+
+<!-- For adding a back link -->
+<!-- Code examples can be found at https://service-manual.nhs.uk/design-system/components/back-link -->
+{% block outerContent %}
+{% endblock %}
+
+<!-- For adding page content -->
+<!-- Page layout code can be found at https://service-manual.nhs.uk/design-system/styles/layout -->
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+
+      <!-- Change the page title here -->
+
+      <!-- Add your content here -->
+      <!-- Styles and components can be found at https://service-manual.nhs.uk/design-system -->
+
+
+      <form action="appt-postcode" method="get" class="form">
+
+        <div class="nhsuk-form-group">
+            <fieldset class="nhsuk-fieldset" aria-describedby="example-hint" role="group">
+              <legend class="nhsuk-fieldset__legend nhsuk-label--l">
+                <h1 class="nhsuk-fieldset__heading">
+                  You can now choose an appointment
+                </h1>
+              </legend>
+
+            </fieldset>
+
+          
+          </div>
+
+          <div class="nhsuk-card nhsuk-card--warning">
+  <div class="nhsuk-card__content">
+    <h3 class="nhsuk-card__heading">
+      <span role="text">
+        <span class="nhsuk-u-visually-hidden">Important: </span>Who cannot have the MMR vaccine
+      </span>
+    </h3>
+    <p>
+      The MMR vaccine is not suitable if <span data-person-word="subject"></span>:
+    </p> 
+      <ul>
+        <li>are pregnant</li>
+        <li>have a severely weakened immune system due to a health condition or are taking certain medications that suppress the immune system</li>
+      </ul>
+    </p>
+  </div>
+</div>
+
+        <button class="nhsuk-button" data-module="nhsuk-button" type="submit">
+          Continue
+        </button>    </form>
+    
+      </div>
+      <!-- End of content -->
+
+    </div>
+  </div>
+
+<script>
+  const person = JSON.parse(sessionStorage.getItem('person') || '{}');
+  const pronounForms = {
+    he:   { subject: 'he',   object: 'him',  possessive: 'his' },
+    she:  { subject: 'she',  object: 'her',  possessive: 'her' },
+    they: { subject: 'they', object: 'them', possessive: 'their' },
+    you:  { subject: 'you',  object: 'you',  possessive: 'your' }
+  };
+  const selectedPronouns =
+    pronounForms[person.pronoun] || pronounForms.you;
+  const isSecondPerson = person.pronoun === 'you';
+  const personWords = {
+    name: isSecondPerson ? 'your' : person.fullName || '',
+    nameEnding: isSecondPerson ? '' : "'s",
+    subject: selectedPronouns.subject,
+    object: selectedPronouns.object,
+    possessive: selectedPronouns.possessive,
+    myPossessive: isSecondPerson ? 'my' : 'their',
+    // Additional dynamic variables
+    firstPersonSubject: isSecondPerson ? 'I' : 'they',
+    firstPersonPossessive: isSecondPerson ? 'my' : 'their'
+  };
+  document.querySelectorAll('[data-person-word]').forEach(function (element) {
+    const word = element.dataset.personWord;
+    element.textContent = personWords[word] || '';
+  });
+</script>
+
+{% endblock %}
